@@ -70,5 +70,6 @@ function openModal(id){
 }
 function toast(msg="¡Copiado! ✓"){const t=document.querySelector("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}document.querySelector("#close-modal").onclick=()=>modal.classList.remove("open");modal.onclick=e=>{if(e.target===modal)modal.classList.remove("open")};render();
 document.querySelector("#admin-access").onclick=requestAdminAccess;
+document.querySelector("#admin-access-nav").onclick=requestAdminAccess;
 async function loadFromBackend(){try{const response=await fetch("/api/children");if(!response.ok)throw new Error("API no disponible");const remote=await response.json();children.splice(0,children.length,...remote.map(c=>({id:c.id,name:c.nombre,age:c.edad,emoji:c.emoji,like:c.gustos_descripcion,gifts:c.regalos.map(g=>g.nombre_regalo),giftIds:c.regalos.map(g=>g.id)})));covered.clear();remote.forEach(c=>c.regalos.forEach((g,i)=>{if(g.apadrinado)covered.add(`${c.id}-${i}`)}));render()}catch(error){console.warn("Usando datos locales:",error.message)}}
 loadFromBackend();
