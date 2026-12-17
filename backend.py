@@ -41,6 +41,20 @@ def init():
         creado_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY(nino_id) REFERENCES ninos(id)
       );
+      CREATE TABLE IF NOT EXISTS notificaciones (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        tipo TEXT NOT NULL,
+        fecha TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        nino_id INTEGER NOT NULL,
+        nino_nombre TEXT NOT NULL,
+        nino_estado TEXT NOT NULL,
+        padrino_nombre TEXT NOT NULL,
+        padrino_telefono TEXT NOT NULL,
+        padrino_redes_sociales TEXT,
+        regalos_json TEXT NOT NULL,
+        leida INTEGER NOT NULL DEFAULT 0,
+        FOREIGN KEY(nino_id) REFERENCES ninos(id)
+      );
     """)
     if con.execute("SELECT COUNT(*) FROM ninos").fetchone()[0] == 0:
         seed_path = os.path.join(ROOT, "seed.json")
@@ -68,6 +82,21 @@ class API(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path
+        if path == "/api/notifications":
+            if self.headers.get("X-Admin-Token") != ADMIN_TOKEN:
+                return json_response(self, 401, {"error": "No autorizado"})
+            con = db()
+            rows = con.execute("SELECT * FROM notificaciones ORDER BY id DESC").fetchall()
+            con.close()
+            result = []
+            for row in rows:
+                result.append({
+                    "id": row["id"], "tipo": row["tipo"], "fecha": row["fecha"],
+                    "nino": {"id": row["nino_id"], "nombre": row["nino_nombre"], "estado": row["nino_estado"]},
+                    "padrino": {"nombre": row["padrino_nombre"], "telefono": row["padrino_telefono"], "redesSociales": row["padrino_redes_sociales"] or ""},
+                    "regalos": json.loads(row["regalos_json"]), "leida": bool(row["leida"])
+                })
+            return json_response(self, 200, result)
         if not path.startswith("/api/"):
             filename = "index.html" if path in ("/", "") else path.lstrip("/")
             fullpath = os.path.abspath(os.path.join(ROOT, filename))
@@ -116,7 +145,7 @@ class API(BaseHTTPRequestHandler):
             return self.send_error(404)
         data = body(self)
         required = ("nombre", "telefono", "ninoId", "regalos")
-        if any(not data.get(k) for k in required) or not isinstance(data["regalos"], list):
+        if any(not data.get(k) for k in required) or not isinstance(data["regalos"], list) or not re.fullmatch(r"[0-9+() -]{7,20}", str(data.get("telefono", ""))):
             return json_response(self, 400, {"error": "Datos incompletos"})
         con = db()
         try:
@@ -134,9 +163,17 @@ class API(BaseHTTPRequestHandler):
                 sponsor_id = cur.lastrowid
                 con.executemany("UPDATE regalos SET apadrinado=1,padrino_id=? WHERE id=?", [(sponsor_id, gid) for gid in gift_ids])
                 remaining = con.execute("SELECT COUNT(*) FROM regalos WHERE nino_id=? AND apadrinado=0", (data["ninoId"],)).fetchone()[0]
+                estado = "noDisponible" if len(gifts) > 0 else "disponible"
                 if remaining == 0:
                     con.execute("UPDATE ninos SET estado='apadrinado' WHERE id=?", (data["ninoId"],))
-                return json_response(self, 201, {"id": sponsor_id, "ninoId": data["ninoId"], "regalos": gift_ids})
+                child_name = con.execute("SELECT nombre FROM ninos WHERE id=?", (data["ninoId"],)).fetchone()["nombre"]
+                gift_names = [row["nombre_regalo"] for row in con.execute(f"SELECT nombre_regalo FROM regalos WHERE id IN ({marks}) ORDER BY id", gift_ids)]
+                con.execute("""INSERT INTO notificaciones
+                  (tipo,nino_id,nino_nombre,nino_estado,padrino_nombre,padrino_telefono,padrino_redes_sociales,regalos_json)
+                  VALUES(?,?,?,?,?,?,?,?)""",
+                  ("nuevo_apadrinamiento", data["ninoId"], child_name, estado,
+                   data["nombre"].strip(), data["telefono"].strip(), data.get("redesSociales", ""), json.dumps(gift_names, ensure_ascii=False)))
+                return json_response(self, 201, {"id": sponsor_id, "ninoId": data["ninoId"], "regalos": gift_ids, "notificacion": True})
         finally:
             con.close()
 
