@@ -1,5 +1,6 @@
 {
   "$schema": "https://railway.app/railway.schema.json",
+  "provider": "python",
   "deploy": {
     "startCommand": "python3 backend.py",
     "restartPolicyType": "ON_FAILURE",
