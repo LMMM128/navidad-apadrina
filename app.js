@@ -46,7 +46,7 @@ const children=[
 const covered=new Set(JSON.parse(localStorage.getItem("covered")||"[]"));
 const grid=document.querySelector("#children-grid"), fulfilled=document.querySelector("#fulfilled-grid"), modal=document.querySelector("#modal-backdrop"), content=document.querySelector("#modal-content");
 const ADMIN_PASSWORD="nigga";
-const ADMIN_TOKEN="niggachain";
+const ADMIN_TOKEN="nigga";
 let adminAuthenticated=sessionStorage.getItem("adminAuthenticated")==="true";
 function requestAdminAccess(){
  modal.classList.add("open");modal.setAttribute("aria-hidden","false");
