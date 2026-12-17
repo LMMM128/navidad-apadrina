@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Regala una sonrisa esta Navidad." />
+    <title>Navidad que abraza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <a class="brand" href="#inicio"><span>✦</span> navidad que abraza</a>
+      <div class="nav-links"><a href="#inicio">Inicio</a><a href="#ninos">Apadrina un niño</a><a href="#cumplidas">Ya apadrinados</a><a href="#ayuda">¿Cómo ayudar?</a></div>
+      <a class="nav-cta" href="#ninos">Quiero ayudar <span>→</span></a>
+    </nav>
+
+    <main>
+      <section class="hero wrap" id="inicio">
+        <div class="hero-copy">
+          <div class="eyebrow"><span>✦</span> Una Navidad para compartir</div>
+          <h1>Este año, sé el<br /><em>héroe de Navidad</em><span class="sparkle">✦</span></h1>
+          <p>Un regalo puede cambiar el día de alguien. Elige un niño, cumple uno de sus deseos y haz que esta Navidad se sienta más especial.</p>
+          <a class="primary-btn" href="#ninos">Ver niños que esperan <span>→</span></a>
+          <div class="trust"><span class="faces">🧒🏽 🧒🏻 🧒🏾</span><b></b><small>ya están regalando sonrisas</small></div>
+        </div>
+        <div class="hero-art">
+          <div class="sun"><img src="amic-project.jpg" alt="Logo AMIC Proyecto" /></div><div class="star star-a">✦</div><div class="star star-b">✦</div>
+          <div class="gift gift-a">🎁</div><div class="gift gift-b">🎁</div>
+          <div class="hero-circle">🎄<small>compartir<br />es magia</small></div>
+        </div>
+      </section>
+
+      <section class="steps wrap">
+        <div><strong>01</strong><h3>Elige un niño</h3><p>Conoce sus gustos y lo que sueña recibir.</p></div>
+        <div><strong>02</strong><h3>Elige su regalo</h3><p>Puedes cumplir uno o todos sus deseos.</p></div>
+        <div><strong>03</strong><h3>Hazlo realidad</h3><p>Llévalo al centro o ayúdanos a comprarlo.</p></div>
+      </section>
+
+      <section class="section wrap" id="ninos">
+        <div class="section-heading"><div><div class="eyebrow"><span>♥</span> Tú puedes hacer la diferencia</div><h2>Niños esperando<br />un padrino</h2></div><p>Pequeños deseos, grandes sonrisas.<br />¿A quién vas a sorprender?</p></div>
+        <div class="cards" id="children-grid"></div>
+      </section>
+
+      <section class="section fulfilled wrap" id="cumplidas">
+        <div class="section-heading"><div><div class="eyebrow mint"><span>✦</span> Mira lo que podemos lograr juntos</div><h2>¡Misiones cumplidas!</h2></div><p><b id="smile-count">3</b> sonrisas ya están<br />en camino esta Navidad.</p></div>
+        <div class="fulfilled-grid" id="fulfilled-grid"></div>
+      </section>
+    </main>
+
+    <footer id="ayuda"><div><a class="brand" href="#inicio"><span>✦</span> Centro de acopio</a><p>Jacaranda Flores Gob. Adolfo Cano</p><p>#47 nueva Chapultepec</p></div><div><b>¿Tienes preguntas?</b><p>WhatsApp 443 123 5926 · Instagram: @amico.mx</p></div><div><b>Entrega tus regalos antes del</b><p> 3 de enero · Lunes a viernes de 9 am a 6:30 pm</p> <p> 24 y 31 de diciembre cerramos a las 2 pm</p> <p> Cerrado 25 diciembre, 1 enero</p> </div></footer>
+
+    <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true"><button class="close" id="close-modal" aria-label="Cerrar">×</button><div id="modal-content"></div></div></div>
+    <div class="toast" id="toast">¡Copiado! ✓</div>
+    <script src="app.js?v=3"></script>
+  </body>
+</html>

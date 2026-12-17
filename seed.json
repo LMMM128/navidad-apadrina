@@ -1,0 +1,506 @@
+[
+  {
+    "id": 1,
+    "nombre": "Claudius",
+    "edad": 12,
+    "gustos_descripcion": "Me gusta jugar basket, nadar y jugar a la consola",
+    "regalos": [
+      "Bicicleta",
+      "Peluche",
+      "Balon de Basket",
+      "Tenis de basket (22)",
+      "Chanclas (22)",
+      "Libro sobre animales"
+    ]
+  },
+  {
+    "id": 2,
+    "nombre": "Victor Josué",
+    "edad": 11,
+    "gustos_descripcion": "Este año me he portado y a veces mal, quisiera pedirles unos regalos por favor y gracias",
+    "regalos": [
+      "Reloj inteligente",
+      "Audifonos + Micro SD",
+      "Bocina"
+    ]
+  },
+  {
+    "id": 3,
+    "nombre": "Luis Alberto",
+    "edad": 13,
+    "gustos_descripcion": "Este año me he portado muy bien me gusta mucho ir a clases de dibujo, muchas gracias <3",
+    "regalos": [
+      "Consola de videojuego (portatil, tipo 3Ds)",
+      "Kit de arte",
+      "Mangas (anime)"
+    ]
+  },
+  {
+    "id": 4,
+    "nombre": "Juan Carlos",
+    "edad": 12,
+    "gustos_descripcion": "Este gusta jugar y pasar las tardes jugando",
+    "regalos": [
+      "Mochila llena de maruchan",
+      "Bocina",
+      "Audifonos",
+      "Patineta",
+      "Cubo Rubik",
+      "Bicicleta",
+      "Balón",
+      "Manga de OnePunchMan"
+    ]
+  },
+  {
+    "id": 5,
+    "nombre": "Kevin Molina",
+    "edad": 11,
+    "gustos_descripcion": "Holaaaa me gustaría pedirle unos regalos por favor :) ",
+    "regalos": [
+      "Reloj inteligente",
+      "Mochila con dulces",
+      "Nintendo Switch (o consola portatil)"
+    ]
+  },
+  {
+    "id": 6,
+    "nombre": "Alfonso",
+    "edad": 12,
+    "gustos_descripcion": "Quisiera pedirle algun regalo por favor y gracias reyes magos :)",
+    "regalos": [
+      "Bocina Grande (LBL)",
+      "Nintendo Switch (o consola portatil)",
+      "Carro a control remoto",
+      "Zapatos (26)",
+      "Playera (17)"
+    ]
+  },
+  {
+    "id": 7,
+    "nombre": "Hector Amuri",
+    "edad": 14,
+    "gustos_descripcion": "Queridos reyes magos me gustaría pedrile unos cuantos regalos, me he portado bien este año",
+    "regalos": [
+      "Sudadera de SStephen Curry (mediana)",
+      "Tennis Jordan (26.5)",
+      "Mochila llena de dulces"
+    ]
+  },
+  {
+    "id": 8,
+    "nombre": "Cristopher Osmar",
+    "edad": 12,
+    "gustos_descripcion": "Me he portado bien este año",
+    "regalos": [
+      "Cubo Rubik",
+      "Timer",
+      "Tennis Jordan"
+    ]
+  },
+  {
+    "id": 9,
+    "nombre": "Eusébio Alejandro",
+    "edad": 11,
+    "gustos_descripcion": "Queridos reyes magos quisiera pedirle unos regalos, muchas gracis!!",
+    "regalos": [
+      "Carro de control remoto de Racer",
+      "Mochila llena de dulces",
+      "Chamarra (Media/Grande)",
+      "Pants (34)"
+    ]
+  },
+  {
+    "id": 10,
+    "nombre": "Arcadio",
+    "edad": 11,
+    "gustos_descripcion": "Me gusta andar en bici y jugar, me he portado mas o menos",
+    "regalos": [
+      "Zapatos (25)",
+      "Gorra para el Sol",
+      "Cuentos"
+    ]
+  },
+  {
+    "id": 11,
+    "nombre": "Diego",
+    "edad": 13,
+    "gustos_descripcion": "Me gusta jugar fut, escuchar música, el box",
+    "regalos": [
+      "Cadena de CR7 o de Jesús (joyeria)",
+      "Sudadera con pasamontañas (Grande)",
+      "Una reja de coca-cola",
+      "Bicicleta",
+      "Comic de Marvel de Dr. Doom"
+    ]
+  },
+  {
+    "id": 12,
+    "nombre": "Carlos",
+    "edad": 14,
+    "gustos_descripcion": "Juego futbol, me gusta escuchar música",
+    "regalos": [
+      "Gorra para el sol",
+      "Playera del Santos o Brasil o del América (Mediana 19)",
+      "Sudadera de Scarface negra (Mediana 19)",
+      "Plumones acrílicos"
+    ]
+  },
+  {
+    "id": 13,
+    "nombre": "Hendrick",
+    "edad": 7,
+    "gustos_descripcion": "Me gusta jugar, correr, ir a la escuela, me porte muy bien este año",
+    "regalos": [
+      "Peluche de lobo",
+      "Balón",
+      "Tennis nike o Tachos (20)"
+    ]
+  },
+  {
+    "id": 14,
+    "nombre": "Eduardo García",
+    "edad": 11,
+    "gustos_descripcion": "Me gustaría pedirles algunos regalos, me he portado mas o menos, muchas gracias!!",
+    "regalos": [
+      "Balón de fut",
+      "Tennis Jordan blanco con negro (25)",
+      "Juego de lapiceros",
+      "Conjunto Jordan blanco con negro (14)",
+      "Calcetas"
+    ]
+  },
+  {
+    "id": 15,
+    "nombre": "Manuel",
+    "edad": 8,
+    "gustos_descripcion": "Me he portado más o menos",
+    "regalos": [
+      "Bicicleta",
+      "Útiles escolares",
+      "Mochila llena de dulces"
+    ]
+  },
+  {
+    "id": 16,
+    "nombre": "Ian",
+    "edad": 10,
+    "gustos_descripcion": "Este año me porté bien",
+    "regalos": [
+      "Camisa de Ohma Tokita (del ánime Kengan Ashura, 8-10)",
+      "Balón de fut sin hilo (Adidas Trionda)",
+      "manga de Kengan Ashura 1"
+    ]
+  },
+  {
+    "id": 17,
+    "nombre": "Trino",
+    "edad": 14,
+    "gustos_descripcion": "Queridos reyes magos este año me he portado muy bien",
+    "regalos": [
+      "Reloj color dorado"
+    ]
+  },
+  {
+    "id": 18,
+    "nombre": "Christopher Emmanuel",
+    "edad": 11,
+    "gustos_descripcion": "Gracias Reyes :D",
+    "regalos": [
+      "Ropa chida (10 en ambos)",
+      "Libro de Minecraft",
+      "Mochila llena de dulces y maruchan"
+    ]
+  },
+  {
+    "id": 19,
+    "nombre": "Mauricio Vibiano",
+    "edad": 15,
+    "gustos_descripcion": "Queridos reyes magos quisiera pedirles algunas cosas",
+    "regalos": [
+      "Pasa montañas",
+      "Chamarra Jordan (Mediana-Grande)",
+      "Gorra Nike"
+    ]
+  },
+  {
+    "id": 20,
+    "nombre": "Omar de Jesús",
+    "edad": 13,
+    "gustos_descripcion": "Me he portado muy bien en este año",
+    "regalos": [
+      "Pasa montañas",
+      "Consola SUP",
+      "Balón de Basket"
+    ]
+  },
+  {
+    "id": 21,
+    "nombre": "Pedro",
+    "edad": 12,
+    "gustos_descripcion": "Gracias reyes magos",
+    "regalos": [
+      "Carro control remoto",
+      "Patín",
+      "Bocina con Micro SD"
+    ]
+  },
+  {
+    "id": 22,
+    "nombre": "Luis Miguel",
+    "edad": 10,
+    "gustos_descripcion": "Me he portado bien",
+    "regalos": [
+      "Bicicleta",
+      "Mochila",
+      "Gorra"
+    ]
+  },
+  {
+    "id": 23,
+    "nombre": "Kaleth",
+    "edad": 12,
+    "gustos_descripcion": "Me gusta jugar fut, andar en bici, me porte dos trikis",
+    "regalos": [
+      "Mochila táctica",
+      "Gorra Jordan negra",
+      "Balón trionda",
+      "Manga de Gokú",
+      "Tennis (22)",
+      "Patineta"
+    ]
+  },
+  {
+    "id": 24,
+    "nombre": "Isaac",
+    "edad": 10,
+    "gustos_descripcion": "Queridos reyes magos quisiera pedirles algunas cosas, gracias",
+    "regalos": [
+      "Consola SUP",
+      "Xbox 360",
+      "Lentes de Sol"
+    ]
+  },
+  {
+    "id": 25,
+    "nombre": "Francisco",
+    "edad": 15,
+    "gustos_descripcion": "Me gustaría pedirle unas cosas y me he portado bien, muchas gracias",
+    "regalos": [
+      "Tennis Jordan (26)",
+      "Disfraz de Payaso (Mediano-12)",
+      "Ropa de la marca Jordan (12)"
+    ]
+  },
+  {
+    "id": 26,
+    "nombre": "Daniel",
+    "edad": 13,
+    "gustos_descripcion": "Yo me he portado bien, bueno eso creo preguntenle a santa pero yo quiero unos regalos",
+    "regalos": [
+      "Mochila",
+      "Cámara",
+      "Libros de fantasía",
+      "Zapatos (13.5)",
+      "Audifonos con MicroSD",
+      "Kit de arte"
+    ]
+  },
+  {
+    "id": 27,
+    "nombre": "Chucho",
+    "edad": 11,
+    "gustos_descripcion": "Queridos reyes magos quisiera pedirle estas cosas, gracias",
+    "regalos": [
+      "Mochila",
+      "Bicicleta",
+      "Pants que tenga bolsillos (M)",
+      "Audifonos de diadema con MicroSD"
+    ]
+  },
+  {
+    "id": 28,
+    "nombre": "Alexander",
+    "edad": 0,
+    "gustos_descripcion": "Queridos reyes magos quisiera pedirles",
+    "regalos": [
+      "Audifonos de diadema con MicroSD",
+      "Tenis Jordan",
+      "Cambio de ropa"
+    ]
+  },
+  {
+    "id": 29,
+    "nombre": "Giovani",
+    "edad": 14,
+    "gustos_descripcion": "Este año me porte más o menos",
+    "regalos": [
+      "Mochila llena de dulces",
+      "Balón de fur Adidas Champions 26/27",
+      "Tenis originales (25)"
+    ]
+  },
+  {
+    "id": 30,
+    "nombre": "Ángel Tayler",
+    "edad": 14,
+    "gustos_descripcion": "Me he portado bien y me gustaría pedirles unas cosas, muchas gracias",
+    "regalos": [
+      "Bicicleta",
+      "Camisa de OnePiece (M/G)",
+      "Útiles escolares",
+      "Mochila llena de dulces",
+      "Pants (G)"
+    ]
+  },
+  {
+    "id": 31,
+    "nombre": "Kevin",
+    "edad": 13,
+    "gustos_descripcion": "Este año me he portado más o menos",
+    "regalos": [
+      "Reloj con juegos",
+      "Mochila llena de dulces",
+      "Bolsa de plumones o colores"
+    ]
+  },
+  {
+    "id": 32,
+    "nombre": "Giovani Cruz",
+    "edad": 11,
+    "gustos_descripcion": "Queridos reyes magos me he portado bien y si pudieran traermelo, gracias :)",
+    "regalos": [
+      "Reloj inteligente",
+      "Bicicleta",
+      "Carro a control remoto"
+    ]
+  },
+  {
+    "id": 33,
+    "nombre": "Jonathan",
+    "edad": 13,
+    "gustos_descripcion": "Me gusta jugar futbol americano y basket",
+    "regalos": [
+      "Tenis Jordan negros (24)",
+      "Balón de americano",
+      "Mangas de Naruto",
+      "Ropa (14 playera y pantalón)"
+    ]
+  },
+  {
+    "id": 34,
+    "nombre": "Dominik",
+    "edad": 9,
+    "gustos_descripcion": "Queridos Reyes Magos quiero pedir unas cosas, fin",
+    "regalos": [
+      "Audifonos con MicroSD",
+      "Bocina",
+      "Bicicleta",
+      "Reloj inteligente"
+    ]
+  },
+  {
+    "id": 35,
+    "nombre": "Sebastian",
+    "edad": 7,
+    "gustos_descripcion": "Queridos reyes magos quisiera pedirles unos regalos por favor y gracias",
+    "regalos": [
+      "Patines (20)",
+      "Bicicleta negra con verde",
+      "Balón de futbol"
+    ]
+  },
+  {
+    "id": 36,
+    "nombre": "Arturo",
+    "edad": 15,
+    "gustos_descripcion": "Gracias",
+    "regalos": [
+      "Tachos nike (24)",
+      "Robot",
+      "Camisa de México (M)",
+      "Chamarra (M)"
+    ]
+  },
+  {
+    "id": 37,
+    "nombre": "Andony",
+    "edad": 7,
+    "gustos_descripcion": "Este año me he portado más o menos pero le echaré ganas para portarme mejor",
+    "regalos": [
+      "Balón del mundial sin hilo",
+      "Dron",
+      "Carro a control remoto"
+    ]
+  },
+  {
+    "id": 38,
+    "nombre": "Edgar",
+    "edad": 13,
+    "gustos_descripcion": "Este año me porté bien",
+    "regalos": [
+      "Pista de carreras",
+      "Que me lleven con mi familia a convivencia",
+      "Cosas para hacer manualidades"
+    ]
+  },
+  {
+    "id": 39,
+    "nombre": "Abraham",
+    "edad": 10,
+    "gustos_descripcion": "Queridos reyes magos quisiera pedirles",
+    "regalos": [
+      "2 Trajes de color negro y blanco",
+      "Bicicleta",
+      "Cubi Rubik",
+      "2 mochilas",
+      "2 cajas de colores",
+      "2 lapiceras"
+    ]
+  },
+  {
+    "id": 40,
+    "nombre": "Cesar",
+    "edad": 8,
+    "gustos_descripcion": "Me gusta jugar",
+    "regalos": [
+      "Balón de fut",
+      "Tachos (23)",
+      "Uniforme del América (Ch)",
+      "Tenis (23)",
+      "Guantes y gorra para el frío",
+      "Cuentos"
+    ]
+  },
+  {
+    "id": 41,
+    "nombre": "Marlon Cristobal",
+    "edad": 7,
+    "gustos_descripcion": "Queridos reyes magos...",
+    "regalos": [
+      "Balón de futbol",
+      "Tachos (21)",
+      "Shorts (12)",
+      "Pantalón (12)"
+    ]
+  },
+  {
+    "id": 42,
+    "nombre": "Josúe",
+    "edad": 11,
+    "gustos_descripcion": "Queridos reyes magos quisiere pedirles: ",
+    "regalos": [
+      "Nintendo Switch",
+      "Mochila llena de dulces"
+    ]
+  },
+  {
+    "id": 43,
+    "nombre": "Alexis",
+    "edad": 12,
+    "gustos_descripcion": "Este año me he portado más o menos",
+    "regalos": [
+      "Peluche de Sonic.exe (o Sonic)",
+      "Consola SUP"
+    ]
+  }
+]

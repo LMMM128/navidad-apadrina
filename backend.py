@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""API centralizada para Navidad que abraza.
+
+Sin dependencias externas: sirve la web y persiste datos en navidad.db.
+"""
+import json
+import mimetypes
+import os
+import re
+import secrets
+import sqlite3
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DB = os.environ.get("DB_PATH", os.path.join(ROOT, "navidad.db"))
+ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "nigga")
+
+def db():
+    con = sqlite3.connect(DB)
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA foreign_keys = ON")
+    return con
+
+def init():
+    con = db()
+    con.executescript("""
+      CREATE TABLE IF NOT EXISTS ninos (
+        id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, edad INTEGER NOT NULL,
+        emoji TEXT NOT NULL, gustos_descripcion TEXT NOT NULL,
+        estado TEXT NOT NULL DEFAULT 'disponible'
+      );
+      CREATE TABLE IF NOT EXISTS regalos (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, nino_id INTEGER NOT NULL,
+        nombre_regalo TEXT NOT NULL, apadrinado INTEGER NOT NULL DEFAULT 0,
+        padrino_id INTEGER, FOREIGN KEY(nino_id) REFERENCES ninos(id)
+      );
+      CREATE TABLE IF NOT EXISTS padrinos (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT NOT NULL,
+        telefono TEXT NOT NULL, redes_sociales TEXT, nino_id INTEGER NOT NULL,
+        creado_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY(nino_id) REFERENCES ninos(id)
+      );
+    """)
+    if con.execute("SELECT COUNT(*) FROM ninos").fetchone()[0] == 0:
+        seed_path = os.path.join(ROOT, "seed.json")
+        if os.path.exists(seed_path):
+            for child in json.load(open(seed_path, encoding="utf-8")):
+                con.execute("INSERT INTO ninos(id,nombre,edad,emoji,gustos_descripcion) VALUES(?,?,?,?,?)", (child["id"], child["nombre"], child["edad"], "👦🏻", child["gustos_descripcion"]))
+                con.executemany("INSERT INTO regalos(nino_id,nombre_regalo) VALUES(?,?)", [(child["id"], gift) for gift in child["regalos"]])
+    con.commit()
+    con.close()
+
+def json_response(handler, status, data):
+    raw = json.dumps(data, ensure_ascii=False).encode()
+    handler.send_response(status)
+    handler.send_header("Content-Type", "application/json; charset=utf-8")
+    handler.send_header("Content-Length", str(len(raw)))
+    handler.end_headers()
+    handler.wfile.write(raw)
+
+def body(handler):
+    length = int(handler.headers.get("Content-Length", 0))
+    return json.loads(handler.rfile.read(length) or "{}")
+
+class API(BaseHTTPRequestHandler):
+    def log_message(self, *_): pass
+
+    def do_GET(self):
+        path = urlparse(self.path).path
+        if not path.startswith("/api/"):
+            filename = "index.html" if path in ("/", "") else path.lstrip("/")
+            fullpath = os.path.abspath(os.path.join(ROOT, filename))
+            if not fullpath.startswith(ROOT) or not os.path.isfile(fullpath):
+                return self.send_error(404)
+            data = open(fullpath, "rb").read()
+            self.send_response(200)
+            self.send_header("Content-Type", mimetypes.guess_type(fullpath)[0] or "application/octet-stream")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+        if path != "/api/children":
+            return self.send_error(404)
+        con = db()
+        children = []
+        for child in con.execute("SELECT * FROM ninos ORDER BY id"):
+            gifts = con.execute("SELECT id,nombre_regalo,apadrinado FROM regalos WHERE nino_id=?", (child["id"],)).fetchall()
+            reserved = sum(g["apadrinado"] for g in gifts)
+            sponsor = con.execute(
+                """SELECT nombre, telefono, redes_sociales
+                   FROM padrinos WHERE nino_id=? ORDER BY id DESC LIMIT 1""",
+                (child["id"],),
+            ).fetchone()
+            item = {
+                "id": child["id"],
+                "nombre": child["nombre"],
+                "edad": child["edad"],
+                "emoji": child["emoji"],
+                "gustos_descripcion": child["gustos_descripcion"],
+                "estado": "noDisponible" if reserved else "disponible",
+                "regalos": [dict(g) for g in gifts],
+            }
+            if item["estado"] == "noDisponible" and sponsor:
+                item.update({
+                    "nombrePadrino": sponsor["nombre"],
+                    "telefono": sponsor["telefono"],
+                    "redesSociales": sponsor["redes_sociales"] or "",
+                })
+            children.append(item)
+        con.close()
+        json_response(self, 200, children)
+
+    def do_POST(self):
+        if self.path != "/api/sponsors":
+            return self.send_error(404)
+        data = body(self)
+        required = ("nombre", "telefono", "ninoId", "regalos")
+        if any(not data.get(k) for k in required) or not isinstance(data["regalos"], list):
+            return json_response(self, 400, {"error": "Datos incompletos"})
+        con = db()
+        try:
+            with con:
+                child = con.execute("SELECT id FROM ninos WHERE id=?", (data["ninoId"],)).fetchone()
+                if not child:
+                    return json_response(self, 404, {"error": "Niño no encontrado"})
+                gift_ids = [int(x) for x in data["regalos"]]
+                marks = ",".join("?" for _ in gift_ids)
+                gifts = con.execute(f"SELECT id FROM regalos WHERE nino_id=? AND id IN ({marks}) AND apadrinado=0", [data["ninoId"], *gift_ids]).fetchall()
+                if len(gifts) != len(set(gift_ids)):
+                    return json_response(self, 409, {"error": "Uno o más regalos ya fueron apadrinados"})
+                cur = con.execute("INSERT INTO padrinos(nombre,telefono,redes_sociales,nino_id) VALUES(?,?,?,?)",
+                                  (data["nombre"].strip(), data["telefono"].strip(), data.get("redesSociales", ""), data["ninoId"]))
+                sponsor_id = cur.lastrowid
+                con.executemany("UPDATE regalos SET apadrinado=1,padrino_id=? WHERE id=?", [(sponsor_id, gid) for gid in gift_ids])
+                remaining = con.execute("SELECT COUNT(*) FROM regalos WHERE nino_id=? AND apadrinado=0", (data["ninoId"],)).fetchone()[0]
+                if remaining == 0:
+                    con.execute("UPDATE ninos SET estado='apadrinado' WHERE id=?", (data["ninoId"],))
+                return json_response(self, 201, {"id": sponsor_id, "ninoId": data["ninoId"], "regalos": gift_ids})
+        finally:
+            con.close()
+
+    def do_DELETE(self):
+        match = re.fullmatch(r"/api/children/(\d+)", urlparse(self.path).path)
+        if not match:
+            return self.send_error(404)
+        if self.headers.get("X-Admin-Token") != ADMIN_TOKEN:
+            return json_response(self, 401, {"error": "No autorizado"})
+        con = db()
+        with con:
+            con.execute("UPDATE regalos SET apadrinado=0,padrino_id=NULL WHERE nino_id=?", (int(match.group(1)),))
+            con.execute("DELETE FROM padrinos WHERE nino_id=?", (int(match.group(1)),))
+            con.execute("UPDATE ninos SET estado='disponible' WHERE id=?", (int(match.group(1)),))
+        con.close()
+        json_response(self, 200, {"ok": True})
+
+if __name__ == "__main__":
+    init()
+    port = int(os.environ.get("PORT", "8080"))
+    print(f"API disponible en el puerto {port}")
+    ThreadingHTTPServer(("0.0.0.0", port), API).serve_forever()
