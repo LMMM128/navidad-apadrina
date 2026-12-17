@@ -48,7 +48,11 @@ const grid=document.querySelector("#children-grid"), fulfilled=document.querySel
 const ADMIN_PASSWORD="nigga";
 const ADMIN_TOKEN="niggachain";
 let adminAuthenticated=sessionStorage.getItem("adminAuthenticated")==="true";
-function requestAdminAccess(){const password=prompt("Contraseña de administrador:");if(password===ADMIN_PASSWORD){adminAuthenticated=true;sessionStorage.setItem("adminAuthenticated","true");render();toast("Modo administrador activado");}else if(password!==null)toast("Contraseña incorrecta");}
+function requestAdminAccess(){
+ modal.classList.add("open");modal.setAttribute("aria-hidden","false");
+ content.innerHTML=`<div class="eyebrow">✦ Área privada</div><h2>Acceso administrador</h2><p>Ingresa la contraseña para administrar las misiones cumplidas.</p><form id="admin-form" class="sponsor-form"><label>Contraseña<input name="password" type="password" required autofocus placeholder="Contraseña de administrador"></label><p id="admin-error" class="admin-error" hidden>Contraseña incorrecta.</p><button class="confirm" type="submit">Ingresar</button></form>`;
+ content.querySelector("#admin-form").onsubmit=e=>{e.preventDefault();const password=new FormData(e.target).get("password");if(password===ADMIN_PASSWORD){adminAuthenticated=true;sessionStorage.setItem("adminAuthenticated","true");modal.classList.remove("open");content.innerHTML="";render();toast("Modo administrador activado")}else{content.querySelector("#admin-error").hidden=false}};
+}
  const maleEmojis=["👦🏻","👦🏼","👦🏽","👦🏾","👦🏿","🧑🏻","🧑🏽","🧑🏾"];
 const cardColors=["#f0d7bc","#c5ded9","#f0c5bc","#d7c9e2","#e8d99d","#bcd5dc","#d8e4bd","#f2cdd8"];
 const visualData=new Map();
