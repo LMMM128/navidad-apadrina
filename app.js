@@ -26,7 +26,7 @@ const children=[
     {id:25,name:"Francisco",age:15,emoji:"👦🏻",like:"Me gustaría pedirle unas cosas y me he portado bien, muchas gracias",gifts:["Tennis Jordan (26)","Disfraz de Payaso (Mediano-12)","Ropa de la marca Jordan (12)"]},
     {id:26,name:"Daniel",age:13,emoji:"👦🏻",like:"Yo me he portado bien, bueno eso creo preguntenle a santa pero yo quiero unos regalos",gifts:["Mochila","Cámara","Libros de fantasía","Zapatos (13.5)","Audifonos con MicroSD","Kit de arte"]},
     {id:27,name:"Chucho",age:11,emoji:"👦🏻",like:"Queridos reyes magos quisiera pedirle estas cosas, gracias",gifts:["Mochila","Bicicleta","Pants que tenga bolsillos (M)","Audifonos de diadema con MicroSD"]},
-    {id:28,name:"Alexander",age:0,emoji:"👦🏻",like:"Queridos reyes magos quisiera pedirles",gifts:["Audifonos de diadema con MicroSD","Tenis Jordan","Cambio de ropa"]},
+    {id:28,name:"Alexander",age:10,emoji:"👦🏻",like:"Queridos reyes magos quisiera pedirles",gifts:["Audifonos de diadema con MicroSD","Tenis Jordan","Cambio de ropa"]},
     {id:29,name:"Giovani",age:14,emoji:"👦🏻",like:"Este año me porte más o menos",gifts:["Mochila llena de dulces","Balón de fur Adidas Champions 26/27","Tenis originales (25)"]},
     {id:30,name:"Ángel Tayler",age:14,emoji:"👦🏻",like:"Me he portado bien y me gustaría pedirles unas cosas, muchas gracias",gifts:["Bicicleta","Camisa de OnePiece (M/G)","Útiles escolares","Mochila llena de dulces","Pants (G)"]},
     {id:31,name:"Kevin",age:13,emoji:"👦🏻",like:"Este año me he portado más o menos",gifts:["Reloj con juegos","Mochila llena de dulces","Bolsa de plumones o colores"]},
