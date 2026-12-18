@@ -77,6 +77,25 @@ def body(handler):
     length = int(handler.headers.get("Content-Length", 0))
     return json.loads(handler.rfile.read(length) or "{}")
 
+def admin_required(handler):
+    return handler.headers.get("X-Admin-Token") == ADMIN_TOKEN
+
+def child_fields(data, partial=False):
+    fields = {}
+    for key, column in (("nombre", "nombre"), ("edad", "edad"),
+                        ("emoji", "emoji"), ("gustos_descripcion", "gustos_descripcion")):
+        if key in data:
+            value = data[key]
+            if key == "edad":
+                if isinstance(value, bool) or not isinstance(value, int) or not 0 < value < 120:
+                    raise ValueError("La edad debe ser un entero válido")
+            elif not isinstance(value, str) or not value.strip():
+                raise ValueError(f"{key} es obligatorio")
+            fields[column] = value.strip() if isinstance(value, str) else value
+        elif not partial:
+            raise ValueError(f"Falta {key}")
+    return fields
+
 class API(BaseHTTPRequestHandler):
     def log_message(self, *_): pass
 
@@ -141,6 +160,30 @@ class API(BaseHTTPRequestHandler):
         json_response(self, 200, children)
 
     def do_POST(self):
+        if self.path == "/api/children":
+            if not admin_required(self):
+                return json_response(self, 401, {"error": "No autorizado"})
+            data = body(self)
+            try:
+                fields = child_fields(data)
+                gifts = data.get("regalos", [])
+                if not isinstance(gifts, list) or not gifts or any(not isinstance(g, str) or not g.strip() for g in gifts):
+                    raise ValueError("regalos debe ser una lista no vacía")
+            except (ValueError, TypeError) as error:
+                return json_response(self, 400, {"error": str(error)})
+            con = db()
+            try:
+                with con:
+                    cur = con.execute(
+                        "INSERT INTO ninos(nombre,edad,emoji,gustos_descripcion) VALUES(?,?,?,?)",
+                        (fields["nombre"], fields["edad"], fields["emoji"], fields["gustos_descripcion"]))
+                    child_id = cur.lastrowid
+                    con.executemany(
+                        "INSERT INTO regalos(nino_id,nombre_regalo) VALUES(?,?)",
+                        [(child_id, gift.strip()) for gift in gifts])
+                return json_response(self, 201, {"id": child_id})
+            finally:
+                con.close()
         if self.path != "/api/sponsors":
             return self.send_error(404)
         data = body(self)
@@ -174,6 +217,29 @@ class API(BaseHTTPRequestHandler):
                   ("nuevo_apadrinamiento", data["ninoId"], child_name, estado,
                    data["nombre"].strip(), data["telefono"].strip(), data.get("redesSociales", ""), json.dumps(gift_names, ensure_ascii=False)))
                 return json_response(self, 201, {"id": sponsor_id, "ninoId": data["ninoId"], "regalos": gift_ids, "notificacion": True})
+        finally:
+            con.close()
+
+    def do_PATCH(self):
+        match = re.fullmatch(r"/api/children/(\d+)", urlparse(self.path).path)
+        if not match:
+            return self.send_error(404)
+        if not admin_required(self):
+            return json_response(self, 401, {"error": "No autorizado"})
+        try:
+            fields = child_fields(body(self), partial=True)
+            if not fields:
+                raise ValueError("No hay atributos para actualizar")
+        except (ValueError, TypeError) as error:
+            return json_response(self, 400, {"error": str(error)})
+        con = db()
+        try:
+            with con:
+                if not con.execute("SELECT 1 FROM ninos WHERE id=?", (int(match.group(1)),)).fetchone():
+                    return json_response(self, 404, {"error": "Niño no encontrado"})
+                changes = ", ".join(f"{key}=?" for key in fields)
+                con.execute(f"UPDATE ninos SET {changes} WHERE id=?", [*fields.values(), int(match.group(1))])
+            return json_response(self, 200, {"ok": True})
         finally:
             con.close()
 
