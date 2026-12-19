@@ -28,6 +28,7 @@ La base `navidad.db` se crea automáticamente. Endpoints:
 - `PATCH /api/children/:id` con header `X-Admin-Token` para editar sus atributos
 - `POST /api/sponsors`
 - `DELETE /api/children/:id` con header `X-Admin-Token`
+- `DELETE /api/gifts?contains=Switch` con header `X-Admin-Token` elimina solo regalos no apadrinados que contengan ese texto
 
 El `POST` usa una transacción y rechaza regalos que ya fueron apartados.
 

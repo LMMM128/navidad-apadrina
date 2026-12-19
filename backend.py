@@ -10,7 +10,7 @@ import re
 import secrets
 import sqlite3
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DB = os.environ.get("DB_PATH", os.path.join(ROOT, "navidad.db"))
@@ -244,6 +244,29 @@ class API(BaseHTTPRequestHandler):
             con.close()
 
     def do_DELETE(self):
+        if urlparse(self.path).path == "/api/gifts":
+            if not admin_required(self):
+                return json_response(self, 401, {"error": "No autorizado"})
+            query = parse_qs(urlparse(self.path).query)
+            term = query.get("contains", [""])[0].strip()
+            if not term:
+                return json_response(self, 400, {"error": "Falta el parámetro contains"})
+            con = db()
+            try:
+                with con:
+                    rows = con.execute(
+                        "SELECT id,nino_id,nombre_regalo FROM regalos "
+                        "WHERE apadrinado=0 AND nombre_regalo LIKE ?",
+                        (f"%{term}%",)).fetchall()
+                    con.execute(
+                        "DELETE FROM regalos WHERE apadrinado=0 AND nombre_regalo LIKE ?",
+                        (f"%{term}%",))
+                return json_response(self, 200, {
+                    "eliminados": len(rows),
+                    "regalos": [dict(row) for row in rows],
+                })
+            finally:
+                con.close()
         match = re.fullmatch(r"/api/children/(\d+)", urlparse(self.path).path)
         if not match:
             return self.send_error(404)
